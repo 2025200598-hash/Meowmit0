@@ -282,7 +282,7 @@ img { max-width: 100%; display: block; }
 .slider-btn:hover { background: var(--lime); transform: scale(1.08); }
 .slider-btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 
-@media (hover: none) { .slider-btn { display: none; } }
+@media (hover: none) { .slider-btn { opacity: 1; } }
 
 .slider-dots {
   position: absolute;
