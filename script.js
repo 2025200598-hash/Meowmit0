@@ -1,4 +1,6 @@
 const CONFIG = {
+  splashLogo: "IMG/logo splash screen.png",
+  footerLogo: "IMG/foot logo.png",
   // Fail logo (letak dalam folder assets/)
   logoVideo: "assets/logo-animation.mp4", // pilihan utama
   logoGif: "assets/logo-animation.gif",   // kalau mp4 tiada
@@ -29,61 +31,19 @@ function createWordmark() {
 }
 
 // Letak wordmark dulu, tukar kepada logo.png bila fail wujud.
-function mountStaticLogo(slot) {
+function mountStaticLogo(slot, src) {
   slot.replaceChildren(createWordmark());
   const img = new Image();
   img.className = "logo-img";
   img.alt = "Meow Mito Alert!";
   img.onload = () => slot.replaceChildren(img);
-  img.src = CONFIG.logoStatic;
+  img.src = src;
 }
 
-// Splash: cuba mp4, kemudian gif, kemudian wordmark.
-// Promise selesai bila animasi logo habis dimainkan.
+// Splash: papar logo splash.
 function mountSplashLogo(slot) {
-  return new Promise((resolve) => {
-    let settled = false;
-    const finish = () => { if (!settled) { settled = true; resolve(); } };
-
-    const useWordmark = () => {
-      slot.replaceChildren(createWordmark());
-      wait(CONFIG.minSplashMs).then(finish);
-    };
-
-    const useGif = () => {
-      const img = new Image();
-      img.className = "logo-img";
-      img.alt = "Meow Mito Alert!";
-      img.onload = () => {
-        slot.replaceChildren(img);
-        wait(CONFIG.gifDurationMs).then(finish);
-      };
-      img.onerror = useWordmark;
-      img.src = CONFIG.logoGif;
-    };
-
-    const video = document.createElement("video");
-    video.className = "logo-video";
-    video.src = CONFIG.logoVideo;
-    video.muted = true;
-    video.defaultMuted = true;
-    video.playsInline = true;
-    video.autoplay = true;
-    video.preload = "auto";
-    video.setAttribute("aria-label", "Meow Mito Alert!");
-
-    let videoStarted = false;
-    video.addEventListener("loadeddata", () => {
-      videoStarted = true;
-      slot.replaceChildren(video);
-      video.play().catch(() => finish());
-    });
-    video.addEventListener("ended", () => wait(250).then(finish));
-    video.addEventListener("error", () => { if (!videoStarted) useGif(); });
-
-    // Kalau video lambat/tak load dalam 2.5s, guna gif
-    wait(2500).then(() => { if (!videoStarted && !settled) useGif(); });
-  });
+  mountStaticLogo(slot, CONFIG.splashLogo);
+  return wait(CONFIG.minSplashMs);
 }
 
 /* ---------- Splash sequence ---------- */
@@ -219,7 +179,7 @@ function initSlider() {
 
 /* ---------- Start ---------- */
 
-document.querySelectorAll(".logo-slot").forEach(mountStaticLogo);
+document.querySelectorAll(".logo-slot").forEach((slot) => mountStaticLogo(slot, CONFIG.footerLogo));
 initSlider();
 runSplash();
 
