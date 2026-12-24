@@ -46,7 +46,7 @@ function mountSplashLogo(slot) {
     const finish = () => { if (!settled) { settled = true; resolve(); } };
 
     const useWordmark = () => {
-      slot.replaceChildren(createWordmark());
+      mountStaticLogo(slot);   // guna IMG/LOGO.png kalau tiada animasi
       wait(CONFIG.minSplashMs).then(finish);
     };
 
