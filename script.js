@@ -1,9 +1,9 @@
 const CONFIG = {
-  splashLogo: "IMG/logo splash screen.png",
+  splashLogo: "IMG/splash logo.gif",
   footerLogo: "IMG/foot logo.png",
   // Fail logo (letak dalam folder assets/)
   logoVideo: "assets/logo-animation.mp4", // pilihan utama
-  logoGif: "assets/logo-animation.gif",   // kalau mp4 tiada
+  logoGif: "IMG/splash logo.gif",   // kalau mp4 tiada
   logoStatic: "IMG/LOGO.png",          // logo biasa (untuk slide / fallback)
 
   gifDurationMs: 2800,   // berapa lama GIF dimainkan sebelum pop
