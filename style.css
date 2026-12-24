@@ -759,3 +759,13 @@ img { max-width: 100%; display: block; }
 .menu-mix.is-in { animation: mixIn 450ms ease both; }
 @keyframes mixIn { from { opacity: 0; transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .menu-mix.is-in { animation: none; } }
+/* ---------- FOOTER: susunan logo besar ---------- */
+.foot { display: flow-root; padding: 0 var(--gutter); border-top: clamp(36px, 10vw, 96px) solid var(--coral); }
+.foot::before { height: 14px; background: repeating-linear-gradient(90deg, var(--coral) 0 16px, var(--cream) 16px 32px); }
+.foot::after { display: none; }
+.foot-logo { position: relative; z-index: 1; width: min(74%, 720px); margin: calc(min(74%, 720px) * -0.11) auto clamp(28px, 8vw, 90px); }
+.foot-links { padding-bottom: clamp(36px, 8vw, 84px); }
+.foot-copy { position: relative; margin: 0 calc(-1 * var(--gutter)); padding: 30px 12px 22px; background: var(--coral); }
+.foot-copy::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 14px; background: repeating-linear-gradient(90deg, var(--coral) 0 16px, var(--cream) 16px 32px); }
+
+.feedback::after { display: none; }
