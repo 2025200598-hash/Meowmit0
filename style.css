@@ -693,8 +693,8 @@ img { max-width: 100%; display: block; }
 }
 .foot::before { top: 0; } .foot::after { bottom: 0; }
 
-.foot-logo { width: min(86vw, 420px); margin: 0 auto 34px; }
-.foot-logo .wordmark { --wm: clamp(70px, 24vw, 130px); }
+.foot-logo { width: min(50vw, 220px); margin: 0 auto 34px; }
+.foot-logo .wordmark { --wm: clamp(42px, 13vw, 70px); }
 .foot-logo.is-visible { animation: logoWobble 6s 1.2s ease-in-out infinite; }
 @keyframes logoWobble { 0%, 84%, 100% { rotate: 0deg; } 88% { rotate: -3deg; } 92% { rotate: 3deg; } 96% { rotate: -1.5deg; } }
 
