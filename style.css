@@ -206,12 +206,12 @@ img { max-width: 100%; display: block; }
 
 .slider {
   position: relative;
-  max-width: 1100px;
+  width: 100%;
+  max-width: 62vh;
   margin: 0 auto;
   border-radius: var(--radius-hero);
   overflow: hidden;
-  aspect-ratio: 16 / 10;
-  max-height: 78vh;
+  aspect-ratio: 4 / 5;  /* portrait; untuk 1080x1920 guna 9 / 16 dan max-width 44vh */
   background: #8cc8f5;
   touch-action: pan-y;
   user-select: none;
@@ -310,7 +310,7 @@ img { max-width: 100%; display: block; }
 
 /* Telefon: banner lebih tinggi supaya macam hi-fi */
 @media (max-width: 600px) {
-  .slider { aspect-ratio: 4 / 4.4; border-radius: 28px; }
+  .slider { border-radius: 28px; }
 }
 
 /* =========================================================
