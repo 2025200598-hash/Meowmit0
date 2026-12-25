@@ -178,19 +178,19 @@ runSplash();
 const DRINKS = [
   { name: "Sky Whisker", mix: "Blue lemonade syrup, ice cream soda, lemon", img: "IMG/SKYWHISKERS.png", box: [170, 205, 711, 979],
     c1: "#aee6ff", c2: "#2f6fe0",
-    ings: [{ icon: "\u{1F34B}", label: "Lime" }, { icon: "\u{1FAE7}", label: "Sparkling" }, { icon: "\u{1F9CA}", label: "Ice" }] },
+    ings: [{ icon: "\u{1F499}", label: "Blue Lemonade" }, { icon: "\u{1F368}", label: "Ice Cream Soda" }, { icon: "\u{1F34B}", label: "Lemon" }] },
   { name: "Berry Bliss", mix: "Mixed berry syrup, sparkling water, lychee, lemon", img: "IMG/BERRYBLISS.png", box: [180, 265, 708, 973],
     c1: "#f9b9cd", c2: "#3a0f3a",
-    ings: [{ icon: "\u{1F353}", label: "Mixed Berries" }, { icon: "\u{1F964}", label: "Lychee Soda" }, { icon: "\u{1F9CA}", label: "Ice" }] },
+    ings: [{ icon: "\u{1F353}", label: "Mixed Berries" }, { icon: "\u{1F352}", label: "Lychee" }, { icon: "\u{1F34B}", label: "Lemon" }] },
   { name: "Frostbite", mix: "Fresh mint, lime, sparkling water", img: "IMG/FROSTBITES.png", box: [159, 269, 710, 988],
     c1: "#e3fbd4", c2: "#6cc24a",
-    ings: [{ icon: "\u{1F33F}", label: "Mint" }, { icon: "\u{1F34B}", label: "Lime" }, { icon: "\u{1F9CA}", label: "Ice" }] },
+    ings: [{ icon: "\u{1F33F}", label: "Mint" }, { icon: "\u{1F7E2}", label: "Lime" }, { icon: "\u{1FAE7}", label: "Sparkling Water" }] },
 	{ name: "Nebula", mix: "Blue lemonade syrup, syrup rose, mixed berries syrup, sparkling water, ice cream soda, lemon", img: "IMG/NEBULA.png", box: [212, 243, 696, 971],
     c1: "#e3fbd4", c2: "#6cc24a",
-    ings: [{ icon: "\u{1F33F}", label: "Mint" }, { icon: "\u{1F34B}", label: "Lime" }, { icon: "\u{1F9CA}", label: "Ice" }] },
+    ings: [{ icon: "\u{1F499}", label: "Blue Lemonade" }, { icon: "\u{1F339}", label: "Rose" }, { icon: "\u{1F353}", label: "Mixed Berries" }] },
 	{ name: "Moonlychee", mix: "Lychee, ice cream soda, nata de coco, lemon", img: "IMG/MOONLYCHEE.png", box: [202, 283, 676, 952],
     c1: "#e3fbd4", c2: "#6cc24a",
-    ings: [{ icon: "\u{1F33F}", label: "Mint" }, { icon: "\u{1F34B}", label: "Lime" }, { icon: "\u{1F9CA}", label: "Ice" }] }
+    ings: [{ icon: "\u{1F352}", label: "Lychee" }, { icon: "\u{1F965}", label: "Nata de Coco" }, { icon: "\u{1F34B}", label: "Lemon" }] }
 ];
 
 function dummyCup(c1, c2) {
@@ -411,6 +411,7 @@ function playChat(slide, instant) {
     if (m.classList.contains("wa-in")) {
       const first = m === msgs[0];
       if (first) { at(t, () => typing.classList.add("is-on")); t += 1000; }
+
       at(t, () => { typing.classList.remove("is-on"); m.classList.add("is-shown"); });
       t += first ? 700 : 600;
     } else {
