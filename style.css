@@ -739,3 +739,11 @@ img { max-width: 100%; display: block; }
 .splash-logo { width: min(96vw, 260vh); }
 /* telefon: kad aktif lebih lebar supaya cawan nampak besar */
 @media (max-width: 600px) { .menu-card.is-active { width: 44%; } }
+
+/* telefon: label bahan panjang turun dua baris supaya tak terpotong */
+@media (max-width: 600px) {
+  .ing-item.slot-1, .ing-item.slot-2 { left: 6%; }
+  .ing-item.slot-3 { right: 6%; }
+  .ing-item.slot-2 { bottom: 15%; }
+  .ing-icon em { white-space: normal; width: max-content; max-width: 76px; text-align: center; line-height: 1.15; border-radius: 8px; }
+}
