@@ -747,3 +747,6 @@ img { max-width: 100%; display: block; }
   .ing-item.slot-2 { bottom: 15%; }
   .ing-icon em { white-space: normal; width: max-content; max-width: 76px; text-align: center; line-height: 1.15; border-radius: 8px; }
 }
+
+/* logo navbar lebih besar (margin negatif supaya bar tak jadi tebal) */
+.nav-logo { --lg: clamp(100px, 28vw, 136px); width: var(--lg); margin: calc(var(--lg) * -.17) calc(var(--lg) * -.18); }
