@@ -7,7 +7,7 @@ const CONFIG = {
   logoStatic: "IMG/LOGO.png",          // logo biasa (untuk slide / fallback)
 
   gifDurationMs: 2800,   // berapa lama GIF dimainkan sebelum pop
-  minSplashMs: 2200,     // masa minimum splash bila guna logo statik / wordmark
+  minSplashMs: 2200,     // masa minimum splash bila guna logo statik
   maxSplashMs: 7000,     // had keselamatan, splash tidak akan tersangkut
   popMs: 700,            // mesti sama dengan --pop dalam style.css
   fadeMs: 800,           // mesti sama dengan --fade dalam style.css
@@ -19,25 +19,13 @@ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /* ---------- Logo helpers ---------- */
 
-function createWordmark() {
-  const el = document.createElement("span");
-  el.className = "wordmark";
-  el.setAttribute("role", "img");
-  el.setAttribute("aria-label", "Meow Mito Alert!");
-  el.innerHTML =
-    '<span class="wordmark__main">Meow</span>' +
-    '<span class="wordmark__tag">Mito<br>Alert!</span>';
-  return el;
-}
-
-// Letak wordmark dulu, tukar kepada logo.png bila fail wujud.
+// Letak fail logo terus ke dalam slot (tiada wordmark ganti).
 function mountStaticLogo(slot, src) {
-  slot.replaceChildren(createWordmark());
   const img = new Image();
   img.className = "logo-img";
   img.alt = "Meow Mito Alert!";
-  img.onload = () => slot.replaceChildren(img);
   img.src = src;
+  slot.replaceChildren(img);
 }
 
 // Splash: papar logo splash.
@@ -188,21 +176,21 @@ runSplash();
 // Gambar dummy (SVG). Bila ada gambar sebenar, isi `img: "assets/xxx.png"`.
 // Icon bahan: guna emoji dulu, atau letak `img` dalam array bahan.
 const DRINKS = [
-  { name: "Sky Whisker", mix: "Blue lemonade syrup, ice cream soda, lemon", img: "IMG/SKYWHISKERS.png",
+  { name: "Sky Whisker", mix: "Blue lemonade syrup, ice cream soda, lemon", img: "IMG/SKYWHISKERS.png", box: [170, 205, 711, 979],
     c1: "#aee6ff", c2: "#2f6fe0",
-    ings: [{ icon: "??", label: "Lime" }, { icon: "??", label: "Sparkling" }, { icon: "??", label: "Ice" }] },
-  { name: "Berry Bliss", mix: "Mixed berry syrup, sparkling water, lychee, lemon", img: "IMG/BERRYBLISS.png",
+    ings: [{ icon: "\u{1F34B}", label: "Lime" }, { icon: "\u{1FAE7}", label: "Sparkling" }, { icon: "\u{1F9CA}", label: "Ice" }] },
+  { name: "Berry Bliss", mix: "Mixed berry syrup, sparkling water, lychee, lemon", img: "IMG/BERRYBLISS.png", box: [180, 265, 708, 973],
     c1: "#f9b9cd", c2: "#3a0f3a",
-    ings: [{ icon: "??", label: "Mixed Berries" }, { icon: "??", label: "Lychee Soda" }, { icon: "??", label: "Ice" }] },
-  { name: "Frostbite", mix: "Fresh mint, lime, sparkling water", img: "IMG/FROSTBITES.png",
+    ings: [{ icon: "\u{1F353}", label: "Mixed Berries" }, { icon: "\u{1F964}", label: "Lychee Soda" }, { icon: "\u{1F9CA}", label: "Ice" }] },
+  { name: "Frostbite", mix: "Fresh mint, lime, sparkling water", img: "IMG/FROSTBITES.png", box: [159, 269, 710, 988],
     c1: "#e3fbd4", c2: "#6cc24a",
-    ings: [{ icon: "??", label: "Mint" }, { icon: "??", label: "Lime" }, { icon: "??", label: "Ice" }] },
-	{ name: "Nebula", mix: "Blue lemonade syrup, syrup rose, mixed berries syrup, sparkling water, ice cream soda, lemon", img: "IMG/NEBULA.png",
+    ings: [{ icon: "\u{1F33F}", label: "Mint" }, { icon: "\u{1F34B}", label: "Lime" }, { icon: "\u{1F9CA}", label: "Ice" }] },
+	{ name: "Nebula", mix: "Blue lemonade syrup, syrup rose, mixed berries syrup, sparkling water, ice cream soda, lemon", img: "IMG/NEBULA.png", box: [212, 243, 696, 971],
     c1: "#e3fbd4", c2: "#6cc24a",
-    ings: [{ icon: "??", label: "Mint" }, { icon: "??", label: "Lime" }, { icon: "??", label: "Ice" }] },
-	{ name: "Moonlychee", mix: "Lychee, ice cream soda, nata de coco, lemon", img: "IMG/MOONLYCHEE.png",
+    ings: [{ icon: "\u{1F33F}", label: "Mint" }, { icon: "\u{1F34B}", label: "Lime" }, { icon: "\u{1F9CA}", label: "Ice" }] },
+	{ name: "Moonlychee", mix: "Lychee, ice cream soda, nata de coco, lemon", img: "IMG/MOONLYCHEE.png", box: [202, 283, 676, 952],
     c1: "#e3fbd4", c2: "#6cc24a",
-    ings: [{ icon: "??", label: "Mint" }, { icon: "??", label: "Lime" }, { icon: "??", label: "Ice" }] }
+    ings: [{ icon: "\u{1F33F}", label: "Mint" }, { icon: "\u{1F34B}", label: "Lime" }, { icon: "\u{1F9CA}", label: "Ice" }] }
 ];
 
 function dummyCup(c1, c2) {
@@ -219,6 +207,23 @@ function dummyCup(c1, c2) {
 }
 const drinkImg = (d) => d.img || dummyCup(d.c1, d.c2);
 
+// Potong ruang kosong PNG (1080x1350) secara CSS supaya cawan penuh dalam bingkai.
+function fitCup(frame, d) {
+  const img = frame.querySelector("img");
+  const [x, y, w, h] = d.box;
+  frame.style.setProperty("--ar", w / h);
+  img.style.width = (1080 / w) * 100 + "%";
+  img.style.left = (-x / w) * 100 + "%";
+  img.style.top = (-y / h) * 100 + "%";
+  img.onerror = () => {
+    img.onerror = null;
+    img.removeAttribute("style");
+    img.style.cssText = "width:100%;height:100%;object-fit:contain";
+    img.src = dummyCup(d.c1, d.c2);
+  };
+  img.src = drinkImg(d);
+}
+
 function initMenu() {
   const wrap = document.getElementById("menuCards");
   const cup = document.getElementById("ingCup");
@@ -231,10 +236,8 @@ function initMenu() {
   const cards = DRINKS.map((d, i) => {
     const card = document.createElement("article");
     card.className = "menu-card";
-    card.innerHTML = '<img alt="" draggable="false"><h3></h3><small></small>';
-    const img = card.querySelector("img");
-    img.src = drinkImg(d);
-    img.onerror = () => { img.onerror = null; img.src = dummyCup(d.c1, d.c2); };
+    card.innerHTML = '<div class="cup-fit"><img alt="" draggable="false"></div><h3></h3><small></small>';
+    fitCup(card.querySelector(".cup-fit"), d);
     card.querySelector("h3").textContent = d.name;
     card.querySelector("small").textContent = "[ " + d.mix + " ]";
     card.addEventListener("click", () => { if (i !== index) goTo(i); });
@@ -269,9 +272,8 @@ function initMenu() {
   function renderIngredients(first) {
     const d = DRINKS[index];
     const build = () => {
-      cup.src = drinkImg(d);
-      cup.alt = d.name;
-      cup.onerror = () => { cup.onerror = null; cup.src = dummyCup(d.c1, d.c2); };
+      fitCup(cup, d);
+      cup.querySelector("img").alt = d.name;
       itemsWrap.innerHTML = "";
       d.ings.slice(0, 3).forEach((ing, k) => {
         const el = document.createElement("div");

@@ -36,49 +36,8 @@ body.is-loading { overflow: hidden; }
 
 img { max-width: 100%; display: block; }
 
-/* =========================================================
-   LOGO (wordmark CSS, dipakai kalau fail logo belum ada)
-   ========================================================= */
-.logo-img,
-.logo-video { width: 100%; height: auto; display: block; }
-
-.wordmark {
-  --wm: 72px;
-  position: relative;
-  display: inline-block;
-  font-size: var(--wm);
-  line-height: 1;
-  padding: 0.1em 0.5em 0.2em 0.1em;
-}
-
-.wordmark__main {
-  display: block;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 1em;
-  letter-spacing: -0.02em;
-  color: var(--lime);
-  -webkit-text-stroke: 0.13em var(--blue);
-  paint-order: stroke fill;
-  transform: skewX(-8deg);
-}
-
-.wordmark__tag {
-  position: absolute;
-  right: 0.12em;
-  bottom: 0;
-  padding: 0.05em 0.18em 0.08em;
-  background: var(--alert-red);
-  color: var(--white);
-  border-radius: 0.1em;
-  font-family: var(--font-display);
-  font-size: 0.2em;
-  line-height: 1;
-  text-transform: uppercase;
-  text-align: center;
-  transform: rotate(-6deg);
-  box-shadow: 0 0 0 0.06em var(--white);
-}
+/* LOGO */
+.logo-img { width: 100%; height: auto; display: block; }
 
 /* =========================================================
    PAGE 1 - SPLASH
@@ -254,7 +213,6 @@ img { max-width: 100%; display: block; }
   width: min(70%, 420px);
   pointer-events: none;
 }
-.slide-logo .wordmark { --wm: clamp(64px, 22vw, 150px); }
 
 .slider-btn {
   position: absolute;
@@ -363,7 +321,17 @@ img { max-width: 100%; display: block; }
   transform: translate(-50%, -50%) scale(.8); opacity: 0; pointer-events: none;
   transition: transform 600ms cubic-bezier(.34,1.4,.5,1), opacity 400ms ease, filter 400ms ease;
 }
-.menu-card img { position: absolute; bottom: 38px; left: 50%; width: 92%; transform: translateX(-50%); filter: drop-shadow(0 8px 8px rgba(0,0,0,.18)); pointer-events: none; transition: transform 600ms cubic-bezier(.34,1.56,.64,1); }
+.menu-card { container-type: size; }
+/* bingkai ikut bentuk cawan: muat lebar DAN tinggi kad */
+.cup-fit, .ing-cup { aspect-ratio: var(--ar, .72); overflow: hidden; }
+.cup-fit img, .ing-cup img { position: absolute; max-width: none; height: auto; }
+.menu-card .cup-fit {
+  position: absolute; bottom: 40px; left: 50%;
+  width: min(94cqw, (100cqh - 50px) * var(--ar, .72));
+  transform: translateX(-50%); pointer-events: none;
+  filter: drop-shadow(0 8px 8px rgba(0,0,0,.18));
+  transition: transform 600ms cubic-bezier(.34,1.56,.64,1);
+}
 .menu-card h3 { margin: 0; position: relative; font-family: var(--font-display); font-weight: 400; font-size: clamp(.8rem, 3.4vw, 1.2rem); }
 .menu-card small { display: block; position: relative; font-size: clamp(.38rem, 1.6vw, .6rem); letter-spacing: .06em; text-transform: uppercase; max-height: 0; opacity: 0; overflow: hidden; transition: max-height 400ms ease, opacity 400ms ease; }
 
@@ -376,7 +344,7 @@ img { max-width: 100%; display: block; }
   transform: translate(-50%, -50%) scale(1.06);
   box-shadow: 0 14px 28px rgba(217, 90, 65, .38);
 }
-.menu-card.is-active img { transform: translateX(-50%) scale(1.12) translateY(-6px); animation: cupBob 3s ease-in-out infinite; }
+.menu-card.is-active .cup-fit { transform: translateX(-50%) scale(1.04); animation: cupBob 3s ease-in-out infinite; }
 .menu-card.is-active small { max-height: 4em; opacity: 1; margin-top: 4px; }
 @keyframes cupBob { 50% { translate: 0 -7px; } }
 
@@ -408,9 +376,11 @@ img { max-width: 100%; display: block; }
 .ingredients::before { top: 0; } .ingredients::after { bottom: 0; }
 
 .ing-stage { position: relative; max-width: 760px; margin: 0 auto; height: clamp(250px, 68vw, 460px); }
+.ing-stage { container-type: size; }
 .ing-cup {
-  position: absolute; left: 50%; bottom: 3%; height: 92%; width: auto; max-width: 60%;
-  transform: translateX(-50%); object-fit: contain; filter: drop-shadow(0 14px 14px rgba(0,0,40,.25));
+  position: absolute; left: 50%; bottom: 5%;
+  width: min(50cqw, 88cqh * var(--ar, .72));
+  transform: translateX(-50%); filter: drop-shadow(0 14px 14px rgba(0,0,40,.25));
   animation: cupFloat 4s ease-in-out infinite;
 }
 @keyframes cupFloat { 50% { translate: 0 -10px; } }
@@ -485,7 +455,7 @@ img { max-width: 100%; display: block; }
 [data-reveal].is-visible { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .menu-card, .menu-card img, .ing-cup, .ing-icon, .about-blob, .about-blob img, .bubble { animation: none !important; }
+  .menu-card, .menu-card .cup-fit, .ing-cup, .ing-icon, .about-blob, .about-blob img, .bubble { animation: none !important; }
   [data-reveal] { opacity: 1; transform: none; transition: none; }
 }
 /* =========================================================
@@ -692,7 +662,6 @@ img { max-width: 100%; display: block; }
 .foot::before { top: 0; } .foot::after { bottom: 0; }
 
 .foot-logo { width: min(50vw, 220px); margin: 0 auto 34px; }
-.foot-logo .wordmark { --wm: clamp(42px, 13vw, 70px); }
 .foot-logo.is-visible { animation: logoWobble 6s 1.2s ease-in-out infinite; }
 @keyframes logoWobble { 0%, 84%, 100% { rotate: 0deg; } 88% { rotate: -3deg; } 92% { rotate: 3deg; } 96% { rotate: -1.5deg; } }
 
@@ -768,3 +737,5 @@ img { max-width: 100%; display: block; }
 
 .feedback::after { display: none; }
 .splash-logo { width: min(96vw, 260vh); }
+/* telefon: kad aktif lebih lebar supaya cawan nampak besar */
+@media (max-width: 600px) { .menu-card.is-active { width: 44%; } }
